@@ -476,7 +476,7 @@ fun HomeScreen(
   val innerTubeCookie by rememberPreference(InnerTubeCookieKey, "")
   val (randomizeHomeOrder) = rememberPreference(RandomizeHomeOrderKey, false)
   val (showSpeedDial) = rememberPreference(ShowSpeedDialKey, true)
-  val (showHeroCarousel) = rememberPreference(ShowHomeHeroCarouselKey, true)
+  val (showHeroCarousel) = rememberPreference(ShowHomeHeroCarouselKey, false)
   val (showCommunity) = rememberPreference(ShowHomeCommunityKey, false)
   val (showMoodAndGenres) = rememberPreference(ShowHomeMoodAndGenresKey, false)
 
@@ -773,8 +773,9 @@ fun HomeScreen(
       // keep loading as you scroll.
       list.sortedByDescending { section ->
         when (section) {
-          HomeSection.HeroCarousel -> 20000
-          HomeSection.Shortcuts -> 19000
+          HomeSection.Shortcuts -> 20000
+          HomeSection.MadeForYou -> 19000
+          HomeSection.HeroCarousel -> 9000
           is HomeSection.HomePageSection ->
             if (section.index < HomeLeadingYouTubeSections) 10000 - section.index
             else -section.index
@@ -838,6 +839,9 @@ fun HomeScreen(
       ) {
         // No greeting header: Home opens on its filters, as YouTube Music does, with "Surprise me"
         // as the first of them.
+        item(key = "leo_home_header") {
+          Text("Leo Music", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp))
+        }
         item(key = "home_chips") {
           ChipsRow(
             chips =
