@@ -27,11 +27,11 @@ import echo.music.iad1tya.constants.AppFont
 import echo.music.iad1tya.constants.SelectedFontKey
 import echo.music.iad1tya.utils.rememberPreference
 
-val DefaultThemeColor = Color(0xFFED5564)
+val DefaultThemeColor = Color(0xFF1ED760)
 
 @Composable
 fun echomusicTheme(
-  darkTheme: Boolean = isSystemInDarkTheme(),
+  darkTheme: Boolean = true,
   pureBlack: Boolean = false,
   isMonochrome: Boolean = false,
   themeColor: Color = DefaultThemeColor,
@@ -66,7 +66,7 @@ fun echomusicTheme(
 
   val useSystemDynamicColor =
     !isMonochrome &&
-      (themeColor == DefaultThemeColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+      (themeColor != DefaultThemeColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && themeColor == Color.Unspecified)
 
   val baseColorScheme =
     if (isMonochrome) {
@@ -90,9 +90,11 @@ fun echomusicTheme(
     }
 
   val colorScheme =
-    remember(baseColorScheme, pureBlack, darkTheme, isMonochrome) {
+    remember(baseColorScheme, pureBlack, darkTheme, isMonochrome, themeColor) {
       if (darkTheme && pureBlack) {
         baseColorScheme.pureBlack(true)
+      } else if (darkTheme && !isMonochrome && themeColor == DefaultThemeColor) {
+        baseColorScheme.copy(primary = DefaultThemeColor, onPrimary = Color.Black, background = Color(0xFF121212), surface = Color(0xFF121212), onBackground = Color.White, onSurface = Color.White, surfaceContainer = Color(0xFF282828), surfaceContainerHigh = Color(0xFF303030), onSurfaceVariant = Color(0xFFB3B3B3))
       } else {
         baseColorScheme
       }
