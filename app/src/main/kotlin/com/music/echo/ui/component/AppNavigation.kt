@@ -14,6 +14,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Switch
@@ -271,7 +272,7 @@ fun AppNavigationBar(
   glassEnabled: Boolean = false,
   onSearchLongClick: (() -> Unit)? = null,
 ) {
-  val containerColor = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surfaceContainer
+  val containerColor = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surface
   val contentColor = if (pureBlack) Color.White else MaterialTheme.colorScheme.onSurfaceVariant
   val haptics = LocalHapticFeedback.current
   val viewConfiguration = LocalViewConfiguration.current
@@ -322,6 +323,13 @@ fun AppNavigationBar(
 
       NavigationBarItem(
         selected = isSelected,
+        colors = NavigationBarItemDefaults.colors(
+          selectedIconColor = MaterialTheme.colorScheme.onSurface,
+          selectedTextColor = MaterialTheme.colorScheme.onSurface,
+          indicatorColor = Color.Transparent,
+          unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+          unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        ),
         onClick = {
           if (!isSearchItem) {
             onItemClick(screen, isSelected)
@@ -339,6 +347,8 @@ fun AppNavigationBar(
             {
               Text(
                 text = stringResource(screen.titleId),
+                fontSize = 11.sp,
+                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
               )

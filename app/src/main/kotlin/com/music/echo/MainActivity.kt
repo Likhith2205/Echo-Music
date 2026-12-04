@@ -702,7 +702,7 @@ class MainActivity : ComponentActivity() {
       }
     }
 
-    val darkTheme by rememberEnumPreference(DarkModeKey, defaultValue = DarkMode.AUTO)
+    val darkTheme by rememberEnumPreference(DarkModeKey, defaultValue = DarkMode.ON)
     val isSystemInDarkTheme = isSystemInDarkTheme()
     val useDarkTheme =
       remember(darkTheme, isSystemInDarkTheme) {
@@ -938,14 +938,10 @@ class MainActivity : ComponentActivity() {
             label = "navBarHeight",
           )
 
-        val (useFloatingNavBar) = rememberPreference(UseFloatingNavBarKey, defaultValue = false)
+        val useFloatingNavBar = false
         val floatingNavBarScrollConnection =
           rememberFloatingTabBarScrollConnection(scrollThreshold = 20.dp)
-        val isDefaultNavCollapsed =
-          !useFloatingNavBar &&
-            !showRail &&
-            shouldShowNavigationBar &&
-            floatingNavBarScrollConnection.isInline
+        val isDefaultNavCollapsed = false
 
         val playerBottomSheetState =
           rememberBottomSheetState(
@@ -1200,7 +1196,7 @@ class MainActivity : ComponentActivity() {
 
         val currentTitle =
           when (navBackStackEntry?.destination?.route) {
-            Screens.Home.route -> "Echo Music"
+            Screens.Home.route -> "Leo Music"
             Screens.Search.route -> stringResource(R.string.search)
             Screens.Library.route -> stringResource(R.string.filter_library)
             Screens.ListenTogether.route -> stringResource(R.string.together)
@@ -1590,48 +1586,15 @@ class MainActivity : ComponentActivity() {
                           .height(navSlideDistance)
                           .offset(y = navOffsetY),
                     ) {
-                      FloatingNavigationToolbar(
-                        items = navigationItems,
-                        pureBlack = pureBlack,
-                        onMusicFlowClick =
-                          if (musicFlowEnabled) {
-                            { navController.navigate("music_flow") { launchSingleTop = true } }
-                          } else null,
-                        musicFlowIconRes = R.drawable.swipe_vertical,
-                        musicFlowContentDescription = stringResource(R.string.music_flow),
-                        onShuffleClick = onShuffleClick,
-                        shuffleEnabled = shuffleEnabled,
-                        shuffleIconRes = R.drawable.shuffle,
-                        shuffleContentDescription = stringResource(R.string.shuffle),
-                        onMusicRecognitionClick = onMusicRecognitionClick,
-                        musicRecognitionContentDescription = stringResource(R.string.recognition),
-                        onAiHubClick = {
-                          navController.navigate("settings/ai") { launchSingleTop = true }
-                        },
-                        aiHubIconRes = R.drawable.ai_pfp,
-                        aiHubContentDescription = stringResource(R.string.ai_lyrics_translation),
-                        onWrappedClick = {
-                          navController.navigate("wrapped") { launchSingleTop = true }
-                        },
-                        onSearchLongClick = onRailSearchLongClick,
-                        isCollapsed =
-                          isDefaultNavCollapsed &&
-                            !playerBottomSheetState.isExpanded &&
-                            playerBottomSheetState.progress < 0.05f,
-                        onExpandClick = { floatingNavBarScrollConnection.expand() },
-                        isSelected = { screen ->
-                          currentRoute == screen.route ||
-                            currentRoute?.startsWith("${screen.route}/") == true
-                        },
+                      echo.music.iad1tya.ui.component.AppNavigationBar(
+                        navigationItems = listOf(Screens.Home, Screens.Search, Screens.Library),
+                        currentRoute = currentRoute,
                         onItemClick = onNavItemClick,
-                        modifier =
-                          Modifier.align(Alignment.BottomCenter)
-                            .padding(
-                              start = FloatingToolbarHorizontalPadding,
-                              end = FloatingToolbarHorizontalPadding,
-                              bottom = bottomInset + FloatingToolbarBottomPadding,
-                            )
-                            .height(NavigationBarHeight),
+                        pureBlack = pureBlack,
+                        onSearchLongClick = onRailSearchLongClick,
+                        modifier = Modifier.align(Alignment.BottomCenter)
+                          .padding(bottom = bottomInset)
+                          .height(NavigationBarHeight),
                       )
                     }
 

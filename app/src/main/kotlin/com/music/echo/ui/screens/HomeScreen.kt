@@ -476,7 +476,7 @@ fun HomeScreen(
   val innerTubeCookie by rememberPreference(InnerTubeCookieKey, "")
   val (randomizeHomeOrder) = rememberPreference(RandomizeHomeOrderKey, false)
   val (showSpeedDial) = rememberPreference(ShowSpeedDialKey, true)
-  val (showHeroCarousel) = rememberPreference(ShowHomeHeroCarouselKey, true)
+  val (showHeroCarousel) = rememberPreference(ShowHomeHeroCarouselKey, false)
   val (showCommunity) = rememberPreference(ShowHomeCommunityKey, false)
   val (showMoodAndGenres) = rememberPreference(ShowHomeMoodAndGenresKey, false)
 
@@ -773,8 +773,9 @@ fun HomeScreen(
       // keep loading as you scroll.
       list.sortedByDescending { section ->
         when (section) {
-          HomeSection.HeroCarousel -> 20000
-          HomeSection.Shortcuts -> 19000
+          HomeSection.Shortcuts -> 20000
+          HomeSection.MadeForYou -> 19000
+          HomeSection.HeroCarousel -> 9000
           is HomeSection.HomePageSection ->
             if (section.index < HomeLeadingYouTubeSections) 10000 - section.index
             else -section.index
