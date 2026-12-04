@@ -839,9 +839,6 @@ fun HomeScreen(
       ) {
         // No greeting header: Home opens on its filters, as YouTube Music does, with "Surprise me"
         // as the first of them.
-        item(key = "leo_home_header") {
-          Text("Leo Music", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp))
-        }
         item(key = "home_chips") {
           ChipsRow(
             chips =
